@@ -12,8 +12,15 @@
   const CELL = 12;                       // grid spacing in CSS pixels
   const LEVELS = 14;                     // number of depth lines
   const ACCENT_LEVEL = 9;                // the one line drawn in lagoon
-  const INK = '15, 35, 56';
-  const LAGOON = '30, 122, 112';
+  // Line colours come from the theme's CSS tokens and are re-read when the theme changes.
+  const palette = { ink: '', accent: '', dark: false };
+  function readPalette() {
+    const css = getComputedStyle(document.documentElement);
+    palette.ink = css.getPropertyValue('--contour-ink').trim();
+    palette.accent = css.getPropertyValue('--contour-accent').trim();
+    palette.dark = document.documentElement.dataset.theme === 'dark';
+  }
+  readPalette();
 
   // Value noise with a fixed permutation, so the chart looks the same on every load.
   const perm = new Uint8Array(512);
@@ -137,8 +144,8 @@
       const major = k % 4 === 1;
       ctx.lineWidth = accent ? 1.4 : major ? 1 : 0.7;
       ctx.strokeStyle = accent
-        ? `rgba(${LAGOON}, 0.85)`
-        : `rgba(${INK}, ${major ? 0.28 : 0.14})`;
+        ? `rgba(${palette.accent}, 0.85)`
+        : `rgba(${palette.ink}, ${palette.dark ? (major ? 0.2 : 0.09) : (major ? 0.28 : 0.14)})`;
       trace(level);
     }
   }
@@ -168,6 +175,22 @@
     };
     requestAnimationFrame(loop);
   }
+
+  /* ---------- Light and dark themes ---------- */
+  const themeButton = document.querySelector('.theme');
+  function labelThemeButton() {
+    const dark = document.documentElement.dataset.theme === 'dark';
+    themeButton.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+  }
+  labelThemeButton();
+  themeButton.addEventListener('click', () => {
+    const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = next;
+    try { localStorage.setItem('theme', next); } catch (e) { /* private mode: the choice lasts this visit */ }
+    labelThemeButton();
+    readPalette();
+    if (reduceMotion) draw(0);
+  });
 
   /* ---------- Top bar turns solid once the hero scrolls away ---------- */
   const bar = document.querySelector('.bar');
