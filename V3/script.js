@@ -11,7 +11,7 @@
 
   const CELL = 12;                       // grid spacing in CSS pixels
   const LEVELS = 14;                     // number of depth lines
-  const ACCENT_LEVEL = 9;                // the one line drawn in lagoon
+  const ACCENT_LEVEL = 9;                // the one line drawn in the accent colour
   // Line colours come from the theme's CSS tokens and are re-read when the theme changes.
   const palette = { ink: '', accent: '', dark: false };
   function readPalette() {
@@ -192,12 +192,6 @@
     if (reduceMotion) draw(0);
   });
 
-  /* ---------- Top bar turns solid once the hero scrolls away ---------- */
-  const bar = document.querySelector('.bar');
-  const onScroll = () => bar.classList.toggle('is-solid', window.scrollY > window.innerHeight * 0.6);
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
-
   /* ---------- Current section in the nav ---------- */
   const links = [...document.querySelectorAll('.bar__nav a')];
   const sections = links.map(a => document.querySelector(a.getAttribute('href')));
@@ -213,46 +207,55 @@
   }, { rootMargin: '-45% 0px -50% 0px' });
   sections.forEach(s => sectionObserver.observe(s));
 
-  /* ---------- Work timeline fills as you read down it ---------- */
-  const timeline = document.querySelector('.timeline');
-  const stops = [...timeline.querySelectorAll('.stop')];
-  function updateTimeline() {
-    const r = timeline.getBoundingClientRect();
-    const reading = window.innerHeight * 0.6;      // the line follows a point 60% down the screen
-    const p = Math.min(1, Math.max(0, (reading - r.top) / r.height));
-    timeline.style.setProperty('--progress', p.toFixed(4));
-    stops.forEach(s => {
-      s.classList.toggle('is-reached', s.getBoundingClientRect().top + 12 < reading);
-    });
+  /* ---------- Tiles fade up as they enter the screen ----------
+     The hidden starting state is only applied when this script runs and
+     motion is welcome, so the page stays readable without JavaScript. */
+  if (!reduceMotion && 'IntersectionObserver' in window) {
+    document.documentElement.classList.add('js-reveal');
+    const revealObserver = new IntersectionObserver(entries => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        e.target.classList.add('is-in');
+        revealObserver.unobserve(e.target);
+      }
+    }, { rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
   }
-  window.addEventListener('scroll', updateTimeline, { passive: true });
-  window.addEventListener('resize', updateTimeline);
-  updateTimeline();
 
-  /* ---------- Projects: open and close a row ---------- */
-  document.querySelectorAll('.entry__head').forEach(btn => {
+  /* ---------- Projects gallery: previous and next ---------- */
+  const gallery = document.querySelector('.gallery');
+  const [prevBtn, nextBtn] = document.querySelectorAll('.round');
+  function updateArrows() {
+    const max = gallery.scrollWidth - gallery.clientWidth - 2;
+    prevBtn.disabled = gallery.scrollLeft <= 2;
+    nextBtn.disabled = gallery.scrollLeft >= max;
+  }
+  [prevBtn, nextBtn].forEach(btn => {
     btn.addEventListener('click', () => {
-      const open = btn.getAttribute('aria-expanded') !== 'true';
-      btn.setAttribute('aria-expanded', String(open));
-      document.getElementById(btn.getAttribute('aria-controls')).classList.toggle('is-open', open);
+      const card = gallery.querySelector('.card');
+      const step = card.getBoundingClientRect().width + 20;  // one card plus the gap
+      gallery.scrollBy({ left: Number(btn.dataset.dir) * step, behavior: reduceMotion ? 'auto' : 'smooth' });
     });
   });
+  gallery.addEventListener('scroll', updateArrows, { passive: true });
+  window.addEventListener('resize', updateArrows);
+  updateArrows();
 
   /* ---------- Copy email ---------- */
   const mail = document.querySelector('.mail');
-  const hint = mail.querySelector('.mail__hint');
-  let hintTimer;
+  const label = mail.querySelector('.mail__label');
+  let labelTimer;
   mail.addEventListener('click', async () => {
     const email = mail.dataset.email;
     try {
       await navigator.clipboard.writeText(email);
-      hint.textContent = 'Copied to your clipboard';
+      label.textContent = 'Copied';
     } catch {
       window.location.href = 'mailto:' + email;
       return;
     }
-    clearTimeout(hintTimer);
-    hintTimer = setTimeout(() => { hint.textContent = 'Copy email'; }, 2400);
+    clearTimeout(labelTimer);
+    labelTimer = setTimeout(() => { label.textContent = 'Copy email'; }, 2000);
   });
 
   document.querySelector('.year').textContent = new Date().getFullYear();
