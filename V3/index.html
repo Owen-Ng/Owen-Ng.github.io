@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Owen Ng, software engineer</title>
+  <meta name="description" content="Owen Ng is a software engineer from Mauritius who builds large-scale distributed systems and LLM-powered tools, most recently at TikTok and Uber.">
+  <!-- Apply the saved theme before first paint, so the page never flashes the wrong colours. Dark is the default. -->
+  <script>
+    (() => {
+      let theme = 'dark';
+      try { theme = localStorage.getItem('theme') || 'dark'; } catch (e) {}
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
+  <meta name="color-scheme" content="dark light">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23000'/%3E%3Ctext x='32' y='43' font-family='-apple-system,Helvetica,Arial,sans-serif' font-weight='700' font-size='30' text-anchor='middle' fill='%23f5f5f7'%3EO%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./script.js"></script>
+</head>
+<body>
+  <a class="skip" href="#about">Skip to content</a>
+
+  <header class="bar">
+    <div class="bar__inner">
+      <a class="bar__mark" href="#top" aria-label="Back to top">Owen Ng</a>
+      <nav aria-label="Sections">
+        <ul class="bar__nav">
+          <li><a href="#about">About</a></li>
+          <li><a href="#work">Work</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <button class="theme" type="button" aria-label="Switch to light mode">
+        <svg class="theme__moon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+        </svg>
+        <svg class="theme__sun" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="hero-title">
+      <canvas class="hero__chart" aria-hidden="true"></canvas>
+      <div class="hero__inner">
+        <p class="hero__kicker">Owen Ng</p>
+        <h1 class="hero__title" id="hero-title">Systems that scale.<br>Tools that think.</h1>
+        <p class="hero__lede">Software engineer from Mauritius. I build large-scale distributed systems and
+          LLM-powered tools, most recently at TikTok and before that at Uber.</p>
+        <div class="hero__actions">
+          <a class="pill pill--fill" href="#work">See my work</a>
+          <a class="pill pill--ghost" href="#contact">Get in touch</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="block" id="about" aria-labelledby="about-title">
+      <div class="wrap">
+        <h2 class="block__title reveal" id="about-title">About</h2>
+        <p class="statement reveal">
+          I wrote my first line of code in my first year of university, with no background at all.
+          <span class="statement__quiet">A few years later I was building the backend systems behind
+          products at Uber and TikTok.</span>
+        </p>
+        <div class="about-grid">
+          <div class="tile reveal">
+            <h3 class="tile__title">Education</h3>
+            <p>University of Toronto, 2021. Major in computer science and economics, minor in mathematics.</p>
+          </div>
+          <div class="tile reveal">
+            <h3 class="tile__title">Roots</h3>
+            <p>Grew up in Mauritius, now Canadian. I speak English and French.</p>
+          </div>
+          <div class="tile reveal">
+            <h3 class="tile__title">Off the keyboard</h3>
+            <p>On a tennis court, or reading manga.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Impact in numbers, all from the resume -->
+    <section class="block block--alt" aria-labelledby="numbers-title">
+      <div class="wrap">
+        <h2 class="block__title reveal" id="numbers-title">Impact, in numbers.</h2>
+        <div class="bento">
+          <div class="tile tile--hero reveal">
+            <p class="figure">304%</p>
+            <p class="tile__text">Growth in quarterly views after scaling TikTok's analytics and labeling platform from video to seven more business lines.</p>
+          </div>
+          <div class="tile reveal">
+            <p class="figure figure--sm">2 days <span class="arrow" aria-label="to">→</span> 30 min</p>
+            <p class="tile__text">Analysis time on the same platform.</p>
+          </div>
+          <div class="tile reveal">
+            <p class="figure figure--sm">$300k</p>
+            <p class="tile__text">Gross earnings in the first month of Uber merchant offers.</p>
+          </div>
+          <div class="tile reveal">
+            <p class="figure figure--sm">+38%</p>
+            <p class="tile__text">On-time delivery drop-offs at Uber.</p>
+          </div>
+          <div class="tile reveal">
+            <p class="figure figure--sm">+30%</p>
+            <p class="tile__text">Case labeling accuracy from an LLM agentic workflow.</p>
+          </div>
+          <div class="tile reveal">
+            <p class="figure figure--sm">95%</p>
+            <p class="tile__text">Faster access certification at TCS.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Work -->
+    <section class="block" id="work" aria-labelledby="work-title">
+      <div class="wrap">
+        <h2 class="block__title reveal" id="work-title">Work</h2>
+        <div class="jobs">
+          <article class="job tile reveal">
+            <header class="job__head">
+              <div>
+                <h3 class="job__company">TikTok</h3>
+                <p class="job__role">Software engineer</p>
+              </div>
+              <p class="job__when">Jun 2024 to Aug 2026</p>
+            </header>
+            <p class="job__lead">Led the design of an analytics and labeling platform used across eight business lines.</p>
+            <ul class="job__list">
+              <li>Cut analysis time from two days to 30 minutes, and new metric rollout from two weeks to three days.</li>
+              <li>Built a low-latency dashboard for AI-generated case mining that watches 50+ high-value leakage groups and has supported 800+ investigations.</li>
+              <li>Designed an LLM agentic workflow with prompt orchestration and automated evaluation.</li>
+              <li>Cut ClickHouse storage by 20% with a new key management platform.</li>
+            </ul>
+          </article>
+
+          <article class="job tile reveal">
+            <header class="job__head">
+              <div>
+                <h3 class="job__company">Uber</h3>
+                <p class="job__role">Software engineer</p>
+              </div>
+              <p class="job__when">Sep 2022 to Apr 2024</p>
+            </header>
+            <p class="job__lead">Built the first version of the driver earnings marketplace, part of a nine-figure business opportunity.</p>
+            <ul class="job__list">
+              <li>High-throughput microservices in Go, Java and Python, with Kafka and Redis.</li>
+              <li>Integrated offers from merchants across many locations.</li>
+              <li>Made delivery drop-offs more punctual with a fault-tolerant, event-driven system.</li>
+            </ul>
+          </article>
+
+          <div class="jobs__pair">
+            <article class="job tile reveal">
+              <header class="job__head">
+                <div>
+                  <h3 class="job__company">TCS</h3>
+                  <p class="job__role">Software engineer</p>
+                </div>
+                <p class="job__when">Aug 2021 to Aug 2022</p>
+              </header>
+              <p class="job__text">Automated the certification process that removes roles and entitlements from users, in Java and XML. Wrote a Bash cron job that backs up the global security governance and access management system.</p>
+            </article>
+
+            <article class="job tile reveal">
+              <header class="job__head">
+                <div>
+                  <h3 class="job__company">While studying</h3>
+                  <p class="job__role">2020 to 2021</p>
+                </div>
+              </header>
+              <p class="job__text">Front-end lead at Oslyn, an AI music app. Full-stack developer at Housee Technologies. Teaching assistant for web development at the University of Toronto.</p>
+            </article>
+          </div>
+        </div>
+
+        <div class="tile kit reveal" aria-labelledby="kit-title">
+          <h3 class="tile__title" id="kit-title">Toolkit</h3>
+          <dl class="kit__list">
+            <div><dt>Languages</dt><dd>Go, Python, Java</dd></div>
+            <div><dt>AI and ML</dt><dd>LLM APIs, retrieval-augmented generation, tool calling, agentic workflows, evaluation pipelines</dd></div>
+            <div><dt>Data</dt><dd>ClickHouse, Hive, MySQL, PostgreSQL, Redis, Kafka, Spark, Flink</dd></div>
+            <div><dt>Cloud</dt><dd>AWS, Google Cloud, Bytecloud, Kubernetes, CI/CD</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects: a horizontal gallery -->
+    <section class="block block--alt" id="projects" aria-labelledby="projects-title">
+      <div class="wrap">
+        <div class="gallery__top">
+          <h2 class="block__title reveal" id="projects-title">Side projects.</h2>
+          <div class="gallery__controls">
+            <button class="round" type="button" data-dir="-1" aria-label="Previous projects">
+              <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <button class="round" type="button" data-dir="1" aria-label="Next projects">
+              <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <ul class="gallery" aria-label="Projects">
+        <li class="card">
+          <p class="card__stack">React, Node.js, MongoDB</p>
+          <h3 class="card__name">Project Ceres</h3>
+          <p class="card__text">Estimates how long a grocery pickup will take, and lets families share grocery lists by invitation. A React Leaflet map shows nearby stores.</p>
+          <a class="more" href="https://github.com/Owen-Ng">View on GitHub</a>
+        </li>
+        <li class="card">
+          <p class="card__stack">React Native, Java</p>
+          <h3 class="card__name">Oslyn</h3>
+          <p class="card__text">A music app for Android and iOS that plays a backing track which follows the chords you play, powered by AI.</p>
+          <a class="more" href="https://oslyn.io/">Visit oslyn.io</a>
+        </li>
+        <li class="card">
+          <p class="card__stack">JavaScript</p>
+          <h3 class="card__name">HeadJS</h3>
+          <p class="card__text">A widget that gives visitors a new way to move around a website and read its information, with its own documentation site.</p>
+          <a class="more" href="https://github.com/Owen-Ng">View on GitHub</a>
+        </li>
+        <li class="card">
+          <p class="card__stack">C</p>
+          <h3 class="card__name">Audio modifier</h3>
+          <p class="card__text">A command-line tool that reads a WAV file and writes a new one with fade-in, fade-out or a left-to-right pan.</p>
+          <a class="more" href="https://github.com/Owen-Ng">View on GitHub</a>
+        </li>
+        <li class="card">
+          <p class="card__stack">Java</p>
+          <h3 class="card__name">Othello</h3>
+          <p class="card__text">Play another person, a computer that moves at random, or a greedy computer that always flips the most pieces.</p>
+          <a class="more" href="https://github.com/Owen-Ng">View on GitHub</a>
+        </li>
+        <li class="card">
+          <p class="card__stack">Python</p>
+          <h3 class="card__name">Automated receipts</h3>
+          <p class="card__text">Turns rows of an Excel workbook into ready-to-send PDF receipts for customers.</p>
+          <a class="more" href="https://github.com/Owen-Ng">View on GitHub</a>
+        </li>
+        <li class="card">
+          <p class="card__stack">JavaScript</p>
+          <h3 class="card__name">Car Race</h3>
+          <p class="card__text">A small racing game that still lives in this repository. Pong, a paint program and a movie search app came from the same era.</p>
+          <a class="more" href="../CarRace/">Play it</a>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Contact -->
+    <section class="block contact" id="contact" aria-labelledby="contact-title">
+      <div class="wrap">
+        <h2 class="contact__title reveal" id="contact-title">Let’s build something.</h2>
+        <p class="contact__sub reveal">The fastest way to reach me is email.</p>
+        <div class="contact__actions reveal">
+          <button class="pill pill--fill mail" type="button" data-email="s.nigelowennlc@gmail.com">
+            <span class="mail__label">Copy email</span>
+          </button>
+          <a class="pill pill--ghost" href="mailto:s.nigelowennlc@gmail.com">Write to me</a>
+        </div>
+        <p class="contact__addr reveal">s.nigelowennlc@gmail.com</p>
+        <ul class="elsewhere reveal">
+          <li><a class="more" href="https://www.linkedin.com/in/owen-ng-56b87a1a3/">LinkedIn</a></li>
+          <li><a class="more" href="https://github.com/Owen-Ng">GitHub</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot__inner">
+      <p>Designed and built by Owen Ng, <span class="year">2026</span>.</p>
+      <p><a href="../V2/">Previous version</a></p>
+    </div>
+  </footer>
+</body>
+</html>
